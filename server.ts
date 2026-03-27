@@ -80,9 +80,9 @@ if (cafeCount.count === 0) {
     INSERT INTO cafe_info (name, rating, reviews, categories, location, address, phone, website, email, about, offer_title, offer_validity)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).run(
-    "Café Aarav", 4.9, 128, "Café, Bakery, Filter Coffee", "KPHB 7th Phase, Hyderabad",
-    "Plot No. 45, Near Forum Mall, KPHB 7th Phase, Hyderabad", "+91 98765 43210", "cafeaarav.in", "hello@cafeaarav.in",
-    "Café Aarav has been serving Hyderabad's best filter coffee since 2018. Now at KPHB 7th Phase, we offer a cosy neighbourhood spot with wooden interiors, free WiFi, and a curated menu of South Indian beverages and freshly baked pastries.",
+    "Café Aarnav", 4.9, 128, "Café, Bakery, Filter Coffee", "KPHB 7th Phase, Hyderabad",
+    "Plot No. 45, Near Forum Mall, KPHB 7th Phase, Hyderabad", "+91 98765 43210", "cafeaarnav.in", "hello@cafeaarnav.in",
+    "Café Aarnav has been serving Hyderabad's best filter coffee since 2018. Now at KPHB 7th Phase, we offer a cosy neighbourhood spot with wooden interiors, free WiFi, and a curated menu of South Indian beverages and freshly baked pastries.",
     "Weekend Special — Buy 2 Get 1 Free on all pastries", "Valid today & tomorrow · No code needed · Dine-in only"
   );
 }
@@ -101,7 +101,7 @@ for (const cat of categories) {
 }
 
 const items = [
-  [1, "Signature Filter Coffee", "₹45", "Traditional South Indian decoction with frothed milk.", "https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=400&h=300"],
+  [1, "Signature Filter Coffee", "₹45", "Traditional South Indian decoction with frothed milk.", "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&h=300"],
   [1, "Ginger Cardamom Tea", "₹35", "Freshly brewed tea with a kick of ginger and aroma of cardamom.", "https://images.unsplash.com/photo-1594631252845-29fc4586c562?auto=format&fit=crop&w=400&h=300"],
   [1, "Cold Coffee with Ice Cream", "₹90", "Chilled coffee blended with vanilla ice cream.", "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&h=300"],
   [2, "Ghee Podi Idli", "₹80", "Soft idlis tossed in spicy gunpowder and pure ghee.", "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&h=300"],
@@ -111,10 +111,9 @@ const items = [
   [2, "Poori Sabji (3 pcs)", "₹85", "Deep-fried wheat bread served with potato curry.", "https://images.unsplash.com/photo-1626132646529-5003375a9b12?auto=format&fit=crop&w=400&h=300"],
   [2, "Onion Rava Dosa", "₹110", "Crispy semolina crepe topped with finely chopped onions.", "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&h=300"],
   [2, "Mysore Bajji (4 pcs)", "₹70", "Fluffy and deep-fried flour dumplings served with chutney.", "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=400&h=300"],
-  [3, "Chocolate Truffle Slice", "₹120", "Rich and decadent dark chocolate cake.", "https://images.unsplash.com/photo-1578985543813-28c3a153221e?auto=format&fit=crop&w=400&h=300"],
+  [3, "Chocolate Truffle Slice", "₹120", "Rich and decadent dark chocolate cake.", "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&h=300"],
   [3, "Blueberry Cheesecake", "₹150", "Creamy cheesecake topped with fresh blueberry compote.", "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=400&h=300"],
   [3, "Fruit Salad with Ice Cream", "₹130", "Seasonal fresh fruits served with a scoop of vanilla.", "https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=400&h=300"],
-  [4, "Cheese Garlic Bread", "₹110", "Oven-baked artisan bread infused with fresh garlic butter and loaded with melted mozzarella cheese.", "https://images.unsplash.com/photo-1619531043550-50953086967a?auto=format&fit=crop&w=400&h=300"],
   [4, "Veg Grilled Sandwich", "₹110", "Fresh vegetables and green chutney grilled to perfection.", "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&h=300"],
   [5, "Mango Juice", "₹70", "Freshly squeezed seasonal mango juice.", "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=400&h=300"],
   [5, "Watermelon Juice", "₹60", "Refreshing chilled watermelon juice.", "https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=400&h=300"],
@@ -135,12 +134,15 @@ for (const item of items) {
 }
 
 // Force update location for existing database
-db.prepare("UPDATE cafe_info SET location = ?, address = ?, about = ? WHERE name = ?").run(
+db.prepare("UPDATE cafe_info SET name = ?, location = ?, address = ?, about = ? WHERE id = 1").run(
+  "Café Aarnav",
   "KPHB 7th Phase, Hyderabad",
   "Plot No. 45, Near Forum Mall, KPHB 7th Phase, Hyderabad",
-  "Café Aarav has been serving Hyderabad's best filter coffee since 2018. Now at KPHB 7th Phase, we offer a cosy neighbourhood spot with wooden interiors, free WiFi, and a curated menu of South Indian beverages and freshly baked pastries.",
-  "Café Aarav"
+  "Café Aarnav has been serving Hyderabad's best filter coffee since 2018. Now at KPHB 7th Phase, we offer a cosy neighbourhood spot with wooden interiors, free WiFi, and a curated menu of South Indian beverages and freshly baked pastries."
 );
+
+// Remove deleted items from database
+db.prepare("DELETE FROM menu_items WHERE name = ?").run("Cheese Garlic Bread");
 
 async function startServer() {
   const app = express();
@@ -351,7 +353,7 @@ async function startServer() {
       <!DOCTYPE html>
       <html>
       <head>
-        <title>Café Aarav Admin</title>
+        <title>Café Aarnav Admin</title>
         <style>
           body { font-family: -apple-system, system-ui, sans-serif; padding: 40px; background: #f9f9f9; color: #2d241e; }
           .container { max-width: 1100px; margin: 0 auto; }
@@ -366,7 +368,7 @@ async function startServer() {
       <body>
         <div class="container">
           <header style="margin-bottom: 40px; text-align: center;">
-            <h1>Café Aarav Management</h1>
+            <h1>Café Aarnav Management</h1>
             <p style="color: #71665f;">Real-time dashboard for orders and reservations</p>
           </header>
 
@@ -462,7 +464,7 @@ async function startServer() {
   app.get("/admin-info", (req, res) => {
     res.send(`
       <div style="font-family: sans-serif; text-align: center; padding: 100px;">
-        <h1>Café Aarav API Service</h1>
+        <h1>Café Aarnav API Service</h1>
         <p>This is a pure backend service.</p>
         <a href="/admin" style="color: #d97706; font-weight: bold;">Go to Admin Dashboard</a>
       </div>

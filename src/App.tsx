@@ -86,6 +86,17 @@ export default function App() {
   const [resSubmitting, setResSubmitting] = useState(false);
   const [resSuccess, setResSuccess] = useState(false);
 
+  // Lightbox State
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const galleryImages = [
+    { src: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80', alt: 'Café Interior' },
+    { src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80', alt: 'Signature Coffee' },
+    { src: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=800&q=80', alt: 'Fresh Pastries' },
+    { src: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80', alt: 'Chocolate Cakes' },
+    { src: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80', alt: 'Breakfast Specials' }
+  ];
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const table = params.get('table');
@@ -241,6 +252,49 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Image Lightbox Modal */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 md:p-12"
+            onClick={() => setSelectedImage(null)}
+          >
+            <button 
+              className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors p-2"
+              onClick={() => setSelectedImage(null)}
+            >
+              <X className="w-8 h-8" />
+            </button>
+            <motion.img 
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              src={selectedImage} 
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+              referrerPolicy="no-referrer"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 overflow-x-auto max-w-full px-4 pb-2">
+              {galleryImages.map((img, i) => (
+                <img 
+                  key={i}
+                  src={img.src}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedImage(img.src);
+                  }}
+                  className={`w-16 h-16 object-cover rounded-lg cursor-pointer transition-all border-2 ${selectedImage === img.src ? 'border-cafe-orange scale-110' : 'border-transparent opacity-50 hover:opacity-100'}`}
+                  referrerPolicy="no-referrer"
+                />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Top Navigation Bar */}
       <nav className="bg-[#2D241E] text-white py-3 px-4 md:px-8 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-2">
@@ -249,77 +303,62 @@ export default function App() {
         <div className="hidden md:flex items-center gap-4 text-xs font-medium text-gray-300">
           <a href="#" className="hover:text-white transition-colors">Home</a>
           <ChevronRight className="w-3 h-3" />
-          <a href="#" className="hover:text-white transition-colors">Cafés & Restaurants</a>
+          <a href="/admin" className="hover:text-white transition-colors">Admin</a>
           <ChevronRight className="w-3 h-3" />
           <span className="text-white font-bold">{info.name}</span>
         </div>
       </nav>
 
-      {/* Hero Banner Section - Now a Gallery Grid */}
-      <div className="relative h-[300px] md:h-[400px] bg-[#EBE0CD] overflow-hidden">
-        <div className="grid grid-cols-4 h-full gap-1">
-          <div className="col-span-2 h-full">
-            <img 
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&h=800" 
-              alt="Indian Cafe Interior" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-          <div className="grid grid-rows-2 gap-1 h-full">
-            <img 
-              src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=400&h=400" 
-              alt="Indian Dining" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-            <img 
-              src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&h=400" 
-              alt="South Indian Breakfast" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-          <div className="grid grid-rows-2 gap-1 h-full">
-            <img 
-              src="https://images.unsplash.com/photo-1601050690597-df056fb01793?auto=format&fit=crop&w=400&h=400" 
-              alt="Indian Chai" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-            <img 
-              src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=400&h=400" 
-              alt="Filter Coffee" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        </div>
-
-        {/* Overlay to maintain the beige feel if needed, but usually real photos are preferred */}
-        <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-
-        {/* Floating Photo Button */}
-        <button className="absolute bottom-6 left-6 md:left-12 bg-black/60 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium backdrop-blur-sm hover:bg-black/80 transition-all">
-          <Camera className="w-4 h-4" />
-          18 photos
-        </button>
-
-        {/* Feature Icons */}
-        <div className="absolute bottom-6 right-6 md:right-12 flex gap-3">
-          {[
-            { icon: <Cake className="w-5 h-5" />, color: 'bg-orange-100 text-orange-600' },
-            { icon: <Leaf className="w-5 h-5" />, color: 'bg-green-100 text-green-600' },
-            { icon: <Coffee className="w-5 h-5" />, color: 'bg-purple-100 text-purple-600' }
-          ].map((item, i) => (
-            <div key={i} className={`w-12 h-12 ${item.color} rounded-xl flex items-center justify-center border-2 border-white shadow-sm`}>
-              {item.icon}
+      {/* Simplified Hero Section with Food & Cafe Pics */}
+      <div className="bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 py-6 md:px-8">
+          <div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-6">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-serif font-bold text-gray-900">{info.name}</h1>
+              <p className="text-cafe-muted text-sm font-medium mt-1">
+                {categoriesArray.join(' · ')} — {info.location}
+              </p>
             </div>
-          ))}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-1 text-cafe-orange font-bold">
+                <Star className="w-5 h-5 fill-current" />
+                <span className="text-lg">{info.rating}</span>
+                <span className="text-gray-400 text-sm font-normal">({info.reviews} reviews)</span>
+              </div>
+              <button className="bg-cafe-orange text-white px-6 py-2 rounded-xl font-bold shadow-lg shadow-cafe-orange/20 hover:scale-105 transition-transform">
+                Order Now
+              </button>
+            </div>
+          </div>
+
+          {/* Simple Gallery Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 h-[200px] md:h-[250px]">
+            {galleryImages.map((img, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ scale: 1.02 }}
+                className={`relative overflow-hidden rounded-2xl cursor-pointer ${i === 0 ? 'col-span-2 md:col-span-2' : ''}`}
+                onClick={() => setSelectedImage(img.src)}
+              >
+                <img 
+                  src={img.src} 
+                  alt={img.alt} 
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-black/10 hover:bg-black/0 transition-colors" />
+                <div className="absolute bottom-3 left-3">
+                  <span className="bg-white/90 backdrop-blur-sm text-[10px] font-bold px-2 py-1 rounded-lg shadow-sm uppercase tracking-wider">
+                    {img.alt}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8 md:px-8 relative -mt-12 md:-mt-20 z-10">
+      <div className="max-w-7xl mx-auto px-4 py-8 md:px-8 relative z-10">
         
         {/* Floating Cart Button */}
       <motion.button 
@@ -478,32 +517,8 @@ export default function App() {
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-6">
           
-          {/* Header Card */}
+          {/* Header Card (Simplified) */}
           <div className="card p-6 md:p-8">
-            <div className="flex flex-col md:flex-row gap-6 items-start">
-              <div className="w-24 h-24 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center shrink-0 shadow-lg border-4 border-white">
-                <Coffee className="w-12 h-12 text-white" />
-              </div>
-              
-              <div className="flex-1">
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-md border border-green-100 flex items-center gap-1">
-                    Open Now
-                  </span>
-                  <span className="text-cafe-orange text-xs font-bold flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Verified Business
-                  </span>
-                </div>
-                
-                <h1 className="text-4xl md:text-5xl font-serif font-bold mb-2">{info.name}</h1>
-                <p className="text-cafe-muted text-sm md:text-base font-medium">
-                  {categoriesArray.join(' · ')} — {info.location}
-                </p>
-              </div>
-            </div>
-
-            <hr className="my-8 border-cafe-border" />
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="flex items-center gap-4">
                 <div className="text-6xl font-bold text-[#2D241E]">{info.rating}</div>
@@ -689,7 +704,7 @@ export default function App() {
                   exit={{ opacity: 0 }}
                   className="mt-4 p-4 bg-green-50 border border-green-100 text-green-700 rounded-xl text-center text-sm font-medium"
                 >
-                  Reservation successful! We'll see you at Café Aarav.
+                  Reservation successful! We'll see you at Café Aarnav.
                 </motion.div>
               )}
             </AnimatePresence>
@@ -750,19 +765,24 @@ export default function App() {
               ></iframe>
             </div>
 
-            <div className="mt-8 pt-8 border-t border-cafe-border">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-cafe-muted mb-4">Follow Us</h3>
-              <div className="flex gap-4">
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-cafe-muted hover:bg-cafe-orange hover:text-white transition-all">
-                  <Facebook className="w-5 h-5" />
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-cafe-muted hover:bg-cafe-orange hover:text-white transition-all">
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-cafe-muted hover:bg-cafe-orange hover:text-white transition-all">
-                  <Twitter className="w-5 h-5" />
-                </a>
+            <div className="mt-8 pt-8 border-t border-cafe-border flex justify-between items-center">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-cafe-muted mb-4">Follow Us</h3>
+                <div className="flex gap-4">
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-cafe-muted hover:bg-cafe-orange hover:text-white transition-all">
+                    <Facebook className="w-5 h-5" />
+                  </a>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-cafe-muted hover:bg-cafe-orange hover:text-white transition-all">
+                    <Instagram className="w-5 h-5" />
+                  </a>
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-cafe-muted hover:bg-cafe-orange hover:text-white transition-all">
+                    <Twitter className="w-5 h-5" />
+                  </a>
+                </div>
               </div>
+              <a href="/admin" className="text-xs font-bold text-cafe-orange hover:underline">
+                Owner Dashboard
+              </a>
             </div>
           </div>
 
